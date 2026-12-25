@@ -1,8 +1,18 @@
-# Fluxline
+# Fluxline · Interactive motion design
 
-[**Play the live reel**](https://djordje3002.github.io/Fluxline/)
+[**Play the live reel](https://djordje3002.github.io/Fluxline/) · [Chapters](#explore) · [Water rendering](#how-the-reflection-works) · [Run locally](#run-locally)
 
-An interactive motion design project for a fictional London home repair service. A dripping pipe sets off a 52-second story, from a late-night leak to finding and booking an engineer.
+A drop from a pipe starts a 52-second story about a late-night repair. Watch the full sequence or move through eight chapters at your own pace. The opening scene combines Canvas 2D artwork with a WebGL water reflection.
+
+[![Orange pipe over the tiled wall and reflected opening title](reflection.jpg)](https://djordje3002.github.io/Fluxline/)
+
+## How the reflection works
+
+[water.js](water.js) draws the wall, pipe and lettering on one canvas. Once the entrance settles, it reuses that image as a texture. The shader only has to distort the bottom quarter of the scene.
+
+Tap the water twice. The shader tracks up to four recent impacts, stretching the rings horizontally to suggest perspective. A separate canvas draws falling drops and the splash. The preview above uses the Canvas 2D fallback, which offsets horizontal strips of the reflected image.
+
+[story.js](story.js) stores each chapter’s duration and computes its start time. The chapter picker and continuous playback share those timings. With reduced motion enabled, each chapter presents a settled frame.
 
 ## Explore
 
@@ -33,7 +43,7 @@ python3 -m http.server 8000
 
 Open [localhost on port 8000](http://localhost:8000/). No package installation or build step is needed. Opening index.html directly uses the Canvas 2D fallback for the reflection.
 
-## Implementation
+## Project files
 
 - **index.html** contains the scene markup and playback controls.
 - **story.js** manages the timeline, gestures, navigation, reduced motion and booking demo.
