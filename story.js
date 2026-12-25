@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0'),clock=n=>pad(Math.floor(n/60))+':'+pad(Ma
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let index=0,local=0,playing=false,paused=false,opened=false,finished=false,ready=false,then=0;
 const playPath=$('#playIcon').getAttribute('d');
-all('.brand').forEach(b=>b.textContent='Fluxline');
+all('.brand').forEach(b=>b.textContent='Rillway');
 chapters.forEach((name,i)=>{
  $('#chapterList').insertAdjacentHTML('beforeend','<button data-go="'+i+'"><small>'+pad(i+1)+'</small>'+name+'<small>'+clock(prefix[i])+'</small></button>');
  $('#track').insertAdjacentHTML('beforeend','<button aria-label="'+name+'" data-go="'+i+'"><span>'+name+'</span></button>');
@@ -33,7 +33,7 @@ for(let m of ['Jan','Feb','Mar','Apr','May','Jun'])$('#bars').insertAdjacentHTML
 const tubes=all('.tube span'),cards=all('#serviceList button'),dial=all('.dial span');
 // Two independently braked reels settle at the time of the call.
 const reels=dial.map((el,i)=>{
- const sequence=i?[52,17,44,23,19,58,31,8,42,29,16,47,9]:[19,14,20,6,5,12,9,4,2,11];
+ const sequence=i?[52,17,44,23,19,58,31,8,42,29,47,16,9]:[19,14,20,6,5,12,9,4,3,11];
  el.innerHTML='<i>'+sequence.map(n=>'<span>'+pad(n)+'</span>').join('')+'</i>';
  return {track:el.firstElementChild,steps:sequence.length-2}
 })
@@ -120,7 +120,7 @@ function render(){
  }else if(index===2){
   const p=ease(t/1.65),z=playing||paused?ease((t-5)/1.15):0;
   $('.phone').style.transform='perspective(1000px) translateY('+((1-p)*58+Math.sin(t*2)*.7)+'vh) rotateY('+(42*(1-p)+5*Math.sin(t))+'deg) rotateZ('+(3*p)+'deg) scale('+(1+z*1.5)+')';
-  const q='emergency plumber london';
+  const q='plumber open now london';
   $('#typed').textContent=q.slice(0,Math.floor(clamp((t-1)/2.25)*q.length));
   const a=ease((t-3.23)/.65);tween($('.result'),a,'translateY('+(1-a)*24+'px)')
  }else if(index===3){
@@ -139,12 +139,12 @@ function render(){
   tween($('.metrics'),1-panel,'translateY('+(-panel*44)+'vh) scale('+(1-.16*panel)+')');
   tween($('.reports'),panel,'translateY('+((1-panel)*42)+'vh)');
   $('#needle').setAttribute('transform','rotate('+(-99+gauge*79)+' 100 100)');
-  $('#minutes').textContent=Math.round(92-gauge*45)+' min';
+  $('#minutes').textContent=Math.round(75-gauge*41)+' min';
   $('#reviews').textContent=(gauge*4.9).toFixed(1)+' / 5';
   $('.stars').style.setProperty('--fill',98*gauge+'%');
-  $('.counter').textContent=Math.round(gauge*100000).toLocaleString('en-GB')+'+';
-  tubes.forEach((el,i)=>el.style.height=(ease((t-.27*i)/2.6)*[22,31,39,52,68,91][i])+'%');
-  $('.stat strong').textContent='+'+Math.round(ease(t/4.2)*312)+'%'
+  $('.counter').textContent=Math.round(gauge*28500).toLocaleString('en-GB')+'+';
+  tubes.forEach((el,i)=>el.style.height=(ease((t-.27*i)/2.6)*[39,44,57,66,75,89][i])+'%');
+  $('.stat strong').textContent='+'+Math.round(ease(t/4.2)*128)+'%'
  }else{
   const p=ease((t-.83)/1.35);
   if(t<2.6||prevFrame!==2){ending(clamp(t/2.5));if(t>=2.5)prevFrame=2}tween($('.endTitle'),p,'translateY('+(1-p)*35+'px)')

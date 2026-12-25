@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Rillway — One drip. Wide awake.">
+ <defs>
+  <radialGradient id="emerald" cy="0" r="1"><stop stop-color="#09664f"/><stop offset="1" stop-color="#021715"/></radialGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#946c38"/><stop offset=".25" stop-color="#fff5cd"/><stop offset=".55" stop-color="#d9ab6d"/><stop offset=".9" stop-color="#694821"/><stop offset="1" stop-color="#a5834d"/></linearGradient>
+  <pattern id="tiles" width="87" height="180" x="34" patternUnits="userSpaceOnUse"><rect width="85" height="178" rx="4" fill="none" stroke="#a1ffdc" stroke-opacity=".08"/></pattern>
+  <g id="pipe"><rect x="0" y="156" width="295" height="16" fill="url(#brass)"/><rect x="278" y="153" width="25" height="22" rx="2" fill="url(#brass)"/><rect x="133" y="144" width="12" height="40" rx="2" fill="url(#brass)"/><rect x="131" y="154" width="16" height="20" rx="2" fill="url(#brass)"/></g>
+ </defs>
+ <rect width="1200" height="360" fill="url(#emerald)"/><rect width="1200" height="360" fill="url(#tiles)"/>
+ <use xlink:href="#pipe"/><use xlink:href="#pipe" transform="translate(1200 0) scale(-1 1)"/>
+ <path transform="translate(350 119) scale(2)" d="M5 11C22 -8 32 30 49 11M5 22C22 3 32 41 49 22M5 33C22 14 32 52 49 33" fill="none" stroke="#a1ffdc" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="60 60"><animate attributeName="stroke-dashoffset" values="60;0;0" keyTimes="0;.35;1" dur="5s" repeatCount="indefinite"/></path>
+ <text x="471" y="195" font-family="Arial, Helvetica, sans-serif" font-size="107" font-weight="700" letter-spacing="-6" fill="#fff9ec">Rillway</text>
+ <text x="600" y="267" text-anchor="middle" font-family="Georgia, serif" font-size="37" font-style="italic" fill="#a1ffdc">One drip. Wide awake.</text>
+</svg>

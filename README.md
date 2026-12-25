@@ -1,18 +1,26 @@
-# Fluxline · Interactive motion design
+# Rillway · Interactive motion design
 
-[**Play the live reel](https://djordje3002.github.io/Fluxline/) · [Chapters](#explore) · [Water rendering](#how-the-reflection-works) · [Run locally](#run-locally)
+[**Play the live reel**](https://djordje3002.github.io/Fluxline/) · [Chapters](#explore) · [Water rendering](#how-the-reflection-works) · [Run locally](#run-locally)
 
-A drop from a pipe starts a 52-second story about a late-night repair. Watch the full sequence or move through eight chapters at your own pace. The opening scene combines Canvas 2D artwork with a WebGL water reflection.
+[![Rillway — One drip. Wide awake.](rillway.svg)](https://djordje3002.github.io/Fluxline/)
 
-[![Orange pipe over the tiled wall and reflected opening title](reflection.jpg)](https://djordje3002.github.io/Fluxline/)
+A drop from a pipe starts a 52-second story about a late-night repair in London. Watch the full sequence or move through eight chapters at your own pace. The opening scene combines Canvas 2D artwork with a WebGL water reflection.
 
 ## How the reflection works
 
 [water.js](water.js) draws the wall, pipe and lettering on one canvas. Once the entrance settles, it reuses that image as a texture. The shader only has to distort the bottom quarter of the scene.
 
-Tap the water twice. The shader tracks up to four recent impacts, stretching the rings horizontally to suggest perspective. A separate canvas draws falling drops and the splash. The preview above uses the Canvas 2D fallback, which offsets horizontal strips of the reflected image.
+Tap the water twice. The shader tracks up to four recent impacts, stretching the rings horizontally to suggest perspective. A separate canvas draws falling drops and the splash.
 
-[story.js](story.js) stores each chapter’s duration and computes its start time. The chapter picker and continuous playback share those timings. With reduced motion enabled, each chapter presents a settled frame.
+[story.js](story.js) stores each chapter's duration and computes its start time. The chapter picker and continuous playback share those timings. With reduced motion enabled, each chapter presents a settled frame.
+
+<details>
+<summary>Design history · Original blue and copper study</summary>
+
+This early preview used the Canvas 2D fallback, which offsets horizontal strips of the reflection. The current reel uses emerald tiles, champagne brass and a three-wave mark.
+
+![Original Fluxline preview with an orange pipe and reflected lettering](reflection.jpg)
+</details>
 
 ## Explore
 
@@ -20,14 +28,14 @@ Select **Play reel** to watch all eight chapters, or use the scroll wheel, swipe
 
 | Chapter | Animation |
 | --- | --- |
-| The leak | An orange pipe draws across a wet tiled wall. Falling drops disturb the reflected type. |
-| After midnight | Two rolling clock displays settle at 02:47. |
+| The leak | A champagne brass pipe draws across wet emerald tiles. Falling drops disturb the reflected type. |
+| After midnight | Two rolling clock displays settle at 03:16. |
 | The search | A phone rises through bubbles and types a search. |
 | The response | A tilted service page comes into view. |
 | Six trades | Service tiles flip into place. |
 | Booking | A sample visit moves from time selection to confirmation. |
 | The impact | Water columns fill and service indicators animate. |
-| The mark | The pipes assemble into the Fluxline monogram. |
+| The mark | Three brass pipes curl into the mint waves of the Rillway logo. |
 
 The booking demo runs locally. It sends no requests to an engineer. All service figures are illustrative.
 

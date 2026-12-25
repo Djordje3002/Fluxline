@@ -1,6 +1,6 @@
 // The wall is a static plate. Redraw it only for the entrance or a resize.
 const art=document.querySelector('#art'),surface=document.querySelector('#surface'),drops=document.querySelector('#drops'),endArt=document.querySelector('#ending');
-const wall=new Image(); wall.src='wall.jpg';
+const wall=new Image(); wall.src='wall.jpg?v=rillway';
 let W,H,D,U,waterY,nozzle,center,prevFrame=-1;
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>1-(1-clamp(x))**4;
 const TAU=Math.PI*2;
@@ -12,9 +12,9 @@ function stops(grad,colors){
  colors.forEach((x,i)=>Array.isArray(x)?grad.addColorStop(...x):grad.addColorStop(i/(colors.length-1),x));return grad
 }
 function gradient(g,x,y,w,h,colors){return stops(g.createLinearGradient(x,y,x+w,y+h),colors)}
-const orange=['#8e3203','#ed6207','#ff9425','#ffb346','#ffcc6a','#fff2c0','#ffb73a','#ff9212','#ff8100','#ff7200','#ff6800','#ed5000','#c63b00','#9f2c01','#692303','#ab4209','#fa8d16'];
+const champagne=['#644529','#c8a167','#e9c690','#f9dfa4','#fff6ce','#fffceb','#faeac4','#efd49c','#dab276','#ce9c5e','#b9874e','#a87341','#77552b','#4d3520','#392913','#776143','#cdb786'];
 const steel=['#172635','#628493','#bbd4e2','#f8ffff','#9eb4c1','#90a7b4','#415567','#203040','#2f4557','#bbd3e7','#546370','#122937'];
-const brass=['#82400b','#ce7819','#ffc75e','#fff2ad','#ffcf62','#eda130','#ffb437','#c27212','#965007','#ffc666','#8b4b08'];
+const brass=['#5b381e','#bd894f','#ebc788','#fff7d4','#ffe4b3','#d2a166','#ce9955','#9a6935','#644629','#e2be79','#69421e'];
 function box(g,x,y,w,h,r,fill){
  g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()
 }
@@ -41,23 +41,23 @@ function clampPipe(g,x,y,s){
 function pipe(g,progress){
  const x=center,y=H*(W/H<.8?.196:.177),s=U*.041,r=s*2.38;
  nozzle=y+r+1.63*s;
- g.save();g.beginPath();g.rect(0,0,(x+s)*clamp(progress*1.25),y+s*.72+4*s*clamp((progress-.74)*3.85));g.clip();
- // Concentric strokes carry the enamel highlight continuously around the bend.
- for(let j=-1;j<orange.length;j++){
-  const d=(j/(orange.length-1)-.5)*s;
+ g.save();g.translate(W,0);g.scale(-1,1);g.beginPath();g.rect(0,0,(x+s)*clamp(progress*1.25),y+s*.72+4*s*clamp((progress-.74)*3.85));g.clip();
+ // Concentric strokes carry the brass highlight continuously around the bend.
+ for(let j=-1;j<champagne.length;j++){
+  const d=(j/(champagne.length-1)-.5)*s;
   g.beginPath();
-  if(j<0){g.shadowColor='#000b';g.shadowBlur=s*.58;g.shadowOffsetY=s*.56;g.strokeStyle='#511f01';g.lineWidth=s;
+  if(j<0){g.shadowColor='#000b';g.shadowBlur=s*.58;g.shadowOffsetY=s*.56;g.strokeStyle='#563619';g.lineWidth=s;
    g.moveTo(0,y);g.arc(x-r,y+r,r,-Math.PI/2,0);g.lineTo(x,nozzle-.15*s);
   }else{
-   g.shadowColor='transparent';g.lineWidth=s/(orange.length-1)+.8;g.strokeStyle=orange[j];
+   g.shadowColor='transparent';g.lineWidth=s/(champagne.length-1)+.8;g.strokeStyle=champagne[j];
    g.moveTo(0,y+d);g.arc(x-r,y+r,r-d,-Math.PI/2,0);g.lineTo(x-d,nozzle-.26*s);
   }
   g.stroke()
  }
  const horiz=x-r;
  for(const p of (W/H<.8?[.37]:[.26,.73]))clampPipe(g,horiz*p,y,s);
- fitting(g,horiz-.21*s,y,s*.84,true,orange);
- fitting(g,x,y+r+.18*s,s*.85,false,orange);
+ fitting(g,horiz-.21*s,y,s*.84,true,champagne);
+ fitting(g,x,y+r+.18*s,s*.85,false,champagne);
  g.translate(x,nozzle);g.scale(s,s);
  box(g,-.5,-1.03,1,.94,.04,gradient(g,-.5,0,1,0,brass));
  for(let i=0;i<5;i++)box(g,-.54,-.49+i*.1,1.08,.063,.02,gradient(g,-.54,0,1.08,0,steel));
@@ -68,14 +68,14 @@ function pipe(g,progress){
  g.restore()
 }
 function background(g){
- g.fillStyle='#031125';g.fillRect(0,0,W,H);
+ g.fillStyle='#031712';g.fillRect(0,0,W,H);
  if(wall.naturalWidth){
  const w=Math.max(W*1.108,H*1.29),h=w/1.5;
  g.drawImage(wall,(W-w)/2+w*.036,-h*.044,w,h);
  }
  let light=g.createRadialGradient(W*.51,H*.29,0,W*.51,H*.29,Math.max(W*.56,H*.69));
- g.fillStyle=stops(light,['#007fff4f','#0150b21c','#000b23aa','#010715ed']);g.fillRect(0,0,W,H);
- g.fillStyle=gradient(g,0,0,0,H,[[0,'#000b1fac'],[.2,'#00367b00'],[.56,'#00122c33'],[.84,'#00102299'],[1,'#000611']]);g.fillRect(0,0,W,H);
+ g.fillStyle=stops(light,['#16a88839','#005e622e','#001916a8','#020e0deb']);g.fillRect(0,0,W,H);
+ g.fillStyle=gradient(g,0,0,0,H,[[0,'#001e1baf'],[.2,'#003b330e'],[.56,'#001c194d'],[.84,'#001815aa'],[1,'#000e0c']]);g.fillRect(0,0,W,H);
 }
 let base,fx,endG;
 function paint(t){
@@ -84,25 +84,25 @@ function paint(t){
  prevFrame=k;
  const g=base;g.save(); background(g);pipe(g,progress);
  // Fit the type to the actual font metrics, including browsers without tracking.
- let f=Math.min(W*.178,H*.148);
- font(false);const first=g.measureText('Every leak').width,word=g.measureText('starts ').width;
- font(true);const second=word+g.measureText('small.').width;
+ let f=Math.min(W*.178,H*.146);
+ font(false);const first=g.measureText('One drip.').width,word=g.measureText('').width;
+ font(true);const second=word+g.measureText('Wide awake.').width;
  f*=Math.min(1,W*.91/Math.max(first,second));
  const top=W/H<.82?H*.525-f*.59:H*.536-f*.59;
- g.textBaseline='alphabetic';g.fillStyle='#fffdf7';g.shadowColor='#00091d55';g.shadowBlur=f*.14;
+ g.textBaseline='alphabetic';g.fillStyle='#fffaed';g.shadowColor='#00130f66';g.shadowBlur=f*.14;
  function font(serif){
   g.font=serif?'italic '+f*1.13+'px "Times New Roman",serif':'800 '+f+'px Jakarta,Arial,sans-serif';
-  g.letterSpacing=(serif?-.057:-.078)*f+'px'
+  g.letterSpacing=(serif?-.049:-.066)*f+'px'
  }
  function line(first,last,y,p){
   font(false);const a=g.measureText(first).width;
   font(true);const b=g.measureText(last).width;
   g.save();g.globalAlpha=p;g.translate(center-(a+b)/2,y+f*(1-p)*.45);
-  font(false);g.fillText(first,0,0);if(last){font(true);g.fillStyle='#85efff';g.fillText(last,a+f*.015,0)}
+  font(false);g.fillText(first,0,0);if(last){font(true);g.fillStyle='#a1ffdc';g.fillText(last,a+f*.015,0)}
   g.restore()
  }
- line('Every leak','',top+f*.39,ease((t-.22)/.78));
- line('starts ','small.',top+f*1.36,k);
+ line('One drip.','',top+f*.39,ease((t-.22)/.78));
+ line('','Wide awake.',top+f*1.43,k);
  g.restore();upload()
 }
 // Project the artwork onto a moving water plane. Ring waves are measured in
@@ -133,9 +133,9 @@ void main(){
  vec2 sampleUV=vec2(uv.x+(shift+.004*fine)*res.y/res.x, .75-y*.389-shift-.002*fine);
  vec3 c=texture2D(plate,sampleUV).rgb;
  float rim=pow(max(0.,.5+.29*r+.09*fine+.35*wave),6.);
- vec3 blue=vec3(.085,.31,.53);
- c=c*vec3(.69,.85,.95)*(.86-y*.73)+blue*(.075+.13*rim+.48*abs(wave))*(1.-y);
- c+=vec3(.48,.84,1.)*(.9*pow(abs(wave),3.)+.38*exp(-y*100.))*(.15+.85*exp(-abs(p.x)*2.9));
+ vec3 tint=vec3(.06,.41,.31);
+ c=c*vec3(.74,.97,.87)*(.86-y*.73)+tint*(.075+.13*rim+.48*abs(wave))*(1.-y);
+ c+=vec3(.55,1.,.82)*(.9*pow(abs(wave),3.)+.38*exp(-y*100.))*(.15+.85*exp(-abs(p.x)*2.9));
  gl_FragColor=vec4(c*(1.-smoothstep(.45,1.13,y)*.84),1.);
 }`;
 function initShader(){
@@ -174,7 +174,7 @@ function reflection(t){
  for(let j=0;j<4;j++){const hit=hits[j];arr.push(...(hit?[(hit.x-center)/U,(hit.y-waterY)/U,t-hit.t]:[0,0,10]))}
  gl.uniform3fv(loc['tap[0]'],arr);gl.uniform1f(loc.t,t);gl.drawArrays(gl.TRIANGLES,0,3)
  }else{
- let c=fallback;c.fillStyle='#001029';c.fillRect(0,0,W,H*.25);
+ let c=fallback;c.fillStyle='#001813';c.fillRect(0,0,W,H*.25);
  for(let y=0;y<H*.25;y+=1){
  const n=Math.sin(y*.35+t*2.3)+.6*Math.sin(y*.94-t*2.1);
  c.globalAlpha=clamp(.78-y/H*3);
@@ -186,8 +186,8 @@ function bead(g,x,y,r,stretch=1){
  g.save();g.translate(x,y);g.scale(r,r*stretch);
  g.beginPath();g.arc(0,0,1,0,TAU);
  const grad=g.createRadialGradient(-.31,-.28,.07,0,0,1);
- g.fillStyle=stops(grad,['#ecffff','#62c3ff','#0861a3','#062958','#55cfff','#e3ffff']);
- g.shadowBlur=r*1.7;g.shadowColor='#1adaff';g.fill();g.restore()
+ g.fillStyle=stops(grad,['#ecffff','#6cefc4','#0a8467','#053d34','#7efdd8','#e3ffff']);
+ g.shadowBlur=r*1.7;g.shadowColor='#60ffcc';g.fill();g.restore()
 }
 let lastHit=-1;
 function animateWater(t){
@@ -211,7 +211,7 @@ function animateWater(t){
  let age=a-i*.09;if(age<=0)continue;
  const radius=U*(.27*Math.sqrt(age)+age*.055);
  g.beginPath();g.ellipse(0,0,radius,radius*.155,0,0,TAU);g.lineWidth=U*.0016;
- g.strokeStyle='rgba(167,233,255,'+(.75*Math.exp(-age*2.45-i*.54))+')';g.stroke()
+ g.strokeStyle='rgba(181,255,224,'+(.75*Math.exp(-age*2.45-i*.54))+')';g.stroke()
  }
  if(a<.64){
  for(let i=1;i<19;i++){
@@ -223,34 +223,37 @@ function animateWater(t){
  g.restore()
  }
 }
+// Three brass pipes bend into the waves of the Rillway mark.
 function ending(p){
- const g=endG; background(g);
- const s=U*.006;
- // Supply pipes slide into the monogram, then retract to leave the logo.
- const cy=H*.395,travel=ease(p*3.1)*(1-ease((p-.64)*3.3));
- if(travel>0){
-  g.save();
-  const width=6.5*s;
-  for(const [sign,dy,dx] of [[1,-16,18],[1,-3,12],[-1,7,-16]]){
-   const tip=center+dx*s,edge=sign>0?W:0,x=edge+(tip-edge)*travel,y=cy+dy*s;
-   const l=Math.abs(x-edge);
-   g.shadowColor='#000a';g.shadowBlur=s*2;g.shadowOffsetY=s*2;
-   box(g,Math.min(x,edge),y-width/2,l,width,0,gradient(g,0,y-width/2,0,width,orange));
-   g.shadowColor='transparent';
-   if(l>width*3)clampPipe(g,x+sign*l*.55,y,width);
-   if(l>width)fitting(g,x+sign*width*.29,y,width*.93,true,brass)
+ const g=endG;
+ background(g);
+ const s=U*.0059,cy=H*.396;
+ g.save();g.translate(center,cy);g.scale(s,s);
+ const wave=new Path2D('M-22 0 C-5 -19 5 19 22 0');
+ for(let row=0;row<3;row++){
+  const offset=(row-1)*11,dir=row===1?-1:1;
+  const u=clamp((p-row*.084)/.832);
+  const extension=ease(u*3.6)*(1-ease((u-.61)*2.65));
+  const length=(center/s-22)*extension;
+  g.save();g.translate(0,offset);g.scale(dir,1);
+  if(length>0){
+   const x=-center/s;
+   box(g,x,-3.25,length,6.5,0,gradient(g,0,-3.25,0,6.5,champagne));
+   if(length>24)clampPipe(g,x+length*.57,0,6.5);
+   if(length>5)fitting(g,x+length-2,0,5.8,true,brass)
+  }
+  g.scale(1,dir);
+  const draw=ease((u-.21)*2.1);
+  if(draw>0){
+   g.lineCap='round';g.setLineDash([55*draw,110]);
+   const melt=clamp((u-.61)/.34);
+   const shades=['#704f2a','#c49a62','#e8c389','#ffedbf','#fffce3'];
+   for(let i=0;i<shades.length;i++){
+    g.strokeStyle=shades[i];g.lineWidth=6.5-i*1.3;g.stroke(wave)
+   }
+   g.globalAlpha=melt;g.strokeStyle='#a1ffdc';g.lineWidth=6.5;g.stroke(wave);
   }
   g.restore()
- }
- g.save();g.translate(center,cy);g.scale(s,s);
- // Two lines of orange tubing form the same F as the navigation mark.
- for(const [d,delay,len] of [['M-16 19V-5Q-16 -16 -5 -16H18',0,70],['M-3 12V2Q-3 -3 2 -3H12',.18,33]]) {
- const path=new Path2D(d);
- g.setLineDash([len*ease((p-delay)*2.2),140]);
- for(let i=0;i<7;i++){
- g.strokeStyle=['#5d1900','#d44905','#ff780b','#ff9827','#ffb445','#ffd98a','#fff2b5'][i];g.lineWidth=8-i*1.19;g.stroke(path);g.translate(-.18,-.23)
- }
- g.translate(1.26,1.61)
  }
  g.restore()
 }
