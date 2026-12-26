@@ -1,10 +1,16 @@
-# Rillway · Interactive motion design
+<h1 align="center">Rillway</h1>
 
-[**Play the live reel**](https://djordje3002.github.io/Fluxline/) · [Chapters](#explore) · [Water rendering](#how-the-reflection-works) · [Run locally](#run-locally)
+<p align="center">A leaking pipe sets off a late-night repair in London. Play the 52-second reel or explore its eight chapters at your own pace.</p>
+
+<p align="center"><a href="https://djordje3002.github.io/Fluxline/"><strong>Play the reel ↗</strong></a> &nbsp; · &nbsp; Canvas 2D · WebGL · Motion design</p>
 
 [![Rillway — One drip. Wide awake.](rillway.svg)](https://djordje3002.github.io/Fluxline/)
 
-A drop from a pipe starts a 52-second story about a late-night repair in London. Watch the full sequence or move through eight chapters at your own pace. The opening scene combines Canvas 2D artwork with a WebGL water reflection.
+[Chapters](#explore) · [Water rendering](#how-the-reflection-works) · [Run locally](#run-locally)
+
+## Watch the lettering in the water
+
+Tap twice below the brass pipe. The reflected letters stretch around each impact while the lettering on the wall stays still. The effect comes from drawing the artwork once and distorting just the part below the waterline.
 
 ## How the reflection works
 
@@ -63,3 +69,5 @@ Open [localhost on port 8000](http://localhost:8000/). No package installation o
 ## Deployment
 
 GitHub Pages serves the repository root on the main branch. All assets are local and use relative paths.
+
+[Play the reel ↗](https://djordje3002.github.io/Fluxline/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
